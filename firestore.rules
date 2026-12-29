@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function userRole(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasAll(['id', 'name', 'email', 'role'])
+        && request.resource.data.id == userId
+        && request.resource.data.role in ['USER', 'VENDOR'];
+      allow read: if signedIn() && uid() == userId;
+      allow update: if signedIn() && uid() == userId
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /foodListings/{foodId} {
+      allow read: if resource.data.published == true
+        || (signedIn() && resource.data.ownerId == uid());
+
+      allow create: if signedIn()
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.published == true
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity > 0
+        && request.resource.data.reservedCount == 0
+        && (
+          request.resource.data.type == 'FREE'
+          || (request.resource.data.type == 'REDUCED_PRICE'
+            && userRole(uid()) == 'VENDOR'
+            && request.resource.data.price > 0
+            && request.resource.data.originalPrice > request.resource.data.price)
+        );
+
+      allow update: if signedIn() && (
+        (resource.data.ownerId == uid()
+          && request.resource.data.ownerId == resource.data.ownerId
+          && request.resource.data.reservedCount == resource.data.reservedCount
+          && request.resource.data.quantity >= resource.data.reservedCount)
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reservedCount', 'updatedAt', 'lastBookingId'])
+          && request.resource.data.reservedCount == resource.data.reservedCount + 1
+          && request.resource.data.reservedCount <= resource.data.quantity
+          && existsAfter(/databases/$(database)/documents/bookings/$(request.resource.data.lastBookingId))
+          && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.lastBookingId)).data.foodId == foodId
+          && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.lastBookingId)).data.userId == uid()
+        )
+      );
+      allow delete: if signedIn() && resource.data.ownerId == uid();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || resource.data.ownerId == uid());
+      allow create: if signedIn()
+        && request.resource.data.id == bookingId
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'BOOKED'
+        && request.resource.data.quantity == 1
+        && request.resource.data.ownerId != uid()
+        && existsAfter(/databases/$(database)/documents/bookingLocks/$(request.resource.data.foodId + '_' + uid()))
+        && getAfter(/databases/$(database)/documents/bookingLocks/$(request.resource.data.foodId + '_' + uid())).data.bookingId == bookingId
+        && getAfter(/databases/$(database)/documents/foodListings/$(request.resource.data.foodId)).data.ownerId == request.resource.data.ownerId
+        && getAfter(/databases/$(database)/documents/foodListings/$(request.resource.data.foodId)).data.published == true
+        && getAfter(/databases/$(database)/documents/foodListings/$(request.resource.data.foodId)).data.lastBookingId == bookingId
+        && (
+          (request.resource.data.paid == true
+            && getAfter(/databases/$(database)/documents/foodListings/$(request.resource.data.foodId)).data.type == 'REDUCED_PRICE')
+          || (request.resource.data.paid == false
+            && getAfter(/databases/$(database)/documents/foodListings/$(request.resource.data.foodId)).data.type == 'FREE')
+        );
+      allow update: if signedIn()
+        && resource.data.ownerId == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'collectedAt'])
+        && resource.data.status == 'BOOKED'
+        && request.resource.data.status == 'COLLECTED';
+      allow delete: if false;
+    }
+
+    match /bookingLocks/{lockId} {
+      allow read: if signedIn()
+        && (!exists(/databases/$(database)/documents/bookingLocks/$(lockId))
+          || resource.data.userId == uid());
+      allow create: if signedIn()
+        && lockId == request.resource.data.foodId + '_' + uid()
+        && request.resource.data.userId == uid()
+        && request.resource.data.bookingId is string
+        && existsAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId))
+        && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId)).data.userId == uid()
+        && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId)).data.foodId == request.resource.data.foodId;
+      allow update, delete: if false;
+    }
+  }
+}
