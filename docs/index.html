@@ -1,6 +1,5 @@
-
-<!DOCTYPE html> 
-<html lang="en"> 
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -364,20 +363,104 @@ a {
   color: var(--muted);
 }
 
+/* YOUTUBE VIDEO PREVIEW */
+.video-preview-wrap {
+  margin: 18px 0;
+}
+
+.video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #e7eee5;
+  border: 1px solid var(--border);
+}
+
+.video-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.3s;
+}
+
+.video-preview:hover img {
+  transform: scale(1.05);
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 39px;
+  background: #e52d27;
+  color: white;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  transition: 0.2s;
+}
+
+.video-preview:hover .video-play {
+  background: #c91f1a;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-watch-text {
+  display: block;
+  text-align: center;
+  margin-top: 9px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.video-preview-pending {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #edf3e9, #dfeadd);
+}
+
+/* VERTICAL SCREENSHOT FRAMES */
 .screenshot-placeholder {
   background: #f1f4ed;
   border: 1px dashed #b9c8b2;
-  min-height: 105px;
-  border-radius: 9px;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   color: #839181;
   text-align: center;
   font-size: 12px;
-  padding: 15px;
-  margin: 17px 0;
+  padding: 12px;
+  margin: 17px auto;
+  overflow: hidden;
 }
 
+.screenshot-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 7px;
+}
+
+/* REFLECTION */
 .reflection {
   border-top: 1px solid var(--border);
   padding-top: 13px;
@@ -464,11 +547,15 @@ a {
   grid-template-columns: repeat(3, 1fr);
   gap: 13px;
   margin: 17px 0 25px;
+  align-items: start;
 }
 
 .screenshot-grid .screenshot-placeholder {
-  min-height: 160px;
-  margin: 0;
+  width: 100%;
+  max-width: 170px;
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  margin: 0 auto;
 }
 
 /* REFLECTION */
@@ -554,6 +641,7 @@ footer strong {
   color: var(--lime);
 }
 
+/* RESPONSIVE */
 @media (max-width: 700px) {
   .navbar {
     padding: 15px 5%;
@@ -596,7 +684,7 @@ footer strong {
   }
 
   .screenshot-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-heading h2 {
@@ -717,6 +805,7 @@ footer strong {
 
   <div class="cards-grid">
 
+    <!-- LAB 1 -->
     <article class="lab-card">
       <div class="card-top">
         <span class="lab-number">LAB 01</span>
@@ -724,13 +813,32 @@ footer strong {
       </div>
       <h3>User Interface</h3>
       <p>Learning the fundamentals of designing and building Android application interfaces.</p>
-      <div class="screenshot-placeholder">Add Lab 1 screenshots here</div>
-      <a class="btn btn-primary" href="https://youtu.be/9U_SM-0b-F8" target="_blank">▶ Watch Video</a>
-      <div class="reflection"><strong>What I Learned</strong><br>
+
+      <div class="screenshot-placeholder">
+        Add Lab 1 screenshots here
+      </div>
+
+      <div class="video-preview-wrap">
+        <a class="video-preview"
+           href="https://youtu.be/9U_SM-0b-F8"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Lab 1 video on YouTube">
+          <img src="https://img.youtube.com/vi/9U_SM-0b-F8/hqdefault.jpg"
+               alt="Lab 1 video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Lab 1 on YouTube ↗</span>
+      </div>
+
+      <div class="reflection">
+        <strong>What I Learned</strong><br>
         This lab helped me understand the basic structure and design of an Android user interface.
       </div>
     </article>
 
+    <!-- LAB 2 -->
     <article class="lab-card">
       <div class="card-top">
         <span class="lab-number">LAB 02</span>
@@ -738,13 +846,32 @@ footer strong {
       </div>
       <h3>User Interaction</h3>
       <p>Exploring user input, events and interactive components in mobile applications.</p>
-      <div class="screenshot-placeholder">Add Lab 2 screenshots here</div>
-      <a class="btn btn-primary" href="https://youtu.be/_64qYdIU98I" target="_blank">▶ Watch Video</a>
-      <div class="reflection"><strong>What I Learned</strong><br>
+
+      <div class="screenshot-placeholder">
+        Add Lab 2 screenshots here
+      </div>
+
+      <div class="video-preview-wrap">
+        <a class="video-preview"
+           href="https://youtu.be/_64qYdIU98I"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Lab 2 video on YouTube">
+          <img src="https://img.youtube.com/vi/_64qYdIU98I/hqdefault.jpg"
+               alt="Lab 2 video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Lab 2 on YouTube ↗</span>
+      </div>
+
+      <div class="reflection">
+        <strong>What I Learned</strong><br>
         I learned how user actions can be handled to make an application more interactive.
       </div>
     </article>
 
+    <!-- LAB 3 -->
     <article class="lab-card">
       <div class="card-top">
         <span class="lab-number">LAB 03</span>
@@ -752,13 +879,32 @@ footer strong {
       </div>
       <h3>Material Design</h3>
       <p>Applying design components and creating a consistent user experience.</p>
-      <div class="screenshot-placeholder">Add Lab 3 screenshots here</div>
-      <a class="btn btn-primary" href="https://youtu.be/PhhAAV0KjrQ" target="_blank">▶ Watch Video</a>
-      <div class="reflection"><strong>What I Learned</strong><br>
+
+      <div class="screenshot-placeholder">
+        Add Lab 3 screenshots here
+      </div>
+
+      <div class="video-preview-wrap">
+        <a class="video-preview"
+           href="https://youtu.be/PhhAAV0KjrQ"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Lab 3 video on YouTube">
+          <img src="https://img.youtube.com/vi/PhhAAV0KjrQ/hqdefault.jpg"
+               alt="Lab 3 video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Lab 3 on YouTube ↗</span>
+      </div>
+
+      <div class="reflection">
+        <strong>What I Learned</strong><br>
         This lab improved my understanding of using design components and organising layouts.
       </div>
     </article>
 
+    <!-- LAB 4 -->
     <article class="lab-card">
       <div class="card-top">
         <span class="lab-number">LAB 04</span>
@@ -766,13 +912,32 @@ footer strong {
       </div>
       <h3>Navigation</h3>
       <p>Understanding screen navigation and organising different sections of an application.</p>
-      <div class="screenshot-placeholder">Add Lab 4 screenshots here</div>
-      <a class="btn btn-primary" href="https://youtu.be/MDsxGiLee3A" target="_blank">▶ Watch Video</a>
-      <div class="reflection"><strong>What I Learned</strong><br>
+
+      <div class="screenshot-placeholder">
+        Add Lab 4 screenshots here
+      </div>
+
+      <div class="video-preview-wrap">
+        <a class="video-preview"
+           href="https://youtu.be/MDsxGiLee3A"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Lab 4 video on YouTube">
+          <img src="https://img.youtube.com/vi/MDsxGiLee3A/hqdefault.jpg"
+               alt="Lab 4 video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Lab 4 on YouTube ↗</span>
+      </div>
+
+      <div class="reflection">
+        <strong>What I Learned</strong><br>
         I learned how navigation helps users move between screens in a structured way.
       </div>
     </article>
 
+    <!-- LAB 5 -->
     <article class="lab-card">
       <div class="card-top">
         <span class="lab-number">LAB 05</span>
@@ -780,9 +945,27 @@ footer strong {
       </div>
       <h3>Room Database</h3>
       <p>Exploring local database operations and managing application data using Room.</p>
-      <div class="screenshot-placeholder">Add Lab 5 screenshots here</div>
-      <a class="btn btn-primary" href="https://youtu.be/MdRPD2PTIh8" target="_blank">▶ Watch Video</a>
-      <div class="reflection"><strong>What I Learned</strong><br>
+
+      <div class="screenshot-placeholder">
+        Add Lab 5 screenshots here
+      </div>
+
+      <div class="video-preview-wrap">
+        <a class="video-preview"
+           href="https://youtu.be/MdRPD2PTIh8"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Lab 5 video on YouTube">
+          <img src="https://img.youtube.com/vi/MdRPD2PTIh8/hqdefault.jpg"
+               alt="Lab 5 video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Lab 5 on YouTube ↗</span>
+      </div>
+
+      <div class="reflection">
+        <strong>What I Learned</strong><br>
         This lab introduced me to storing and managing data locally in an Android application.
       </div>
     </article>
@@ -790,6 +973,7 @@ footer strong {
   </div>
 </section>
 
+<!-- PROJECT 1 -->
 <section class="container" id="project1">
   <div class="section-heading">
     <span class="section-tag">03 / Course Project</span>
@@ -801,9 +985,31 @@ footer strong {
     <span class="project-label">PROJECT 01</span>
     <h3>Project Overview</h3>
     <p>[Add your Project 1 application name and problem statement here.]</p>
-    <div class="screenshot-placeholder">Add Project 1 screenshots here</div>
-    <a class="btn btn-primary" href="https://youtu.be/HAdiyV09chc" target="_blank">▶ Watch Project Video</a>
-    <a class="btn btn-outline" style="color:var(--green);border-color:var(--green)" href="GITHUB_PROJECT1_LINK" target="_blank">GitHub Repository</a>
+
+    <div class="screenshot-placeholder">
+      Add Project 1 screenshots here
+    </div>
+
+    <div class="video-preview-wrap">
+      <a class="video-preview"
+         href="https://youtu.be/HAdiyV09chc"
+         target="_blank"
+         rel="noopener"
+         aria-label="Watch Project 1 video on YouTube">
+        <img src="https://img.youtube.com/vi/HAdiyV09chc/hqdefault.jpg"
+             alt="Project 1 video thumbnail"
+             loading="lazy">
+        <span class="video-play" aria-hidden="true">▶</span>
+      </a>
+      <span class="video-watch-text">Watch Project 1 on YouTube ↗</span>
+    </div>
+
+    <a class="btn btn-outline"
+       style="color:var(--green);border-color:var(--green)"
+       href="GITHUB_PROJECT1_LINK"
+       target="_blank"
+       rel="noopener">GitHub Repository</a>
+
     <div class="reflection">
       <strong>Lessons Learned</strong><br>
       [Describe the main skills, challenges and experience gained from Project 1.]
@@ -811,6 +1017,7 @@ footer strong {
   </div>
 </section>
 
+<!-- PROJECT 2 -->
 <section class="container" id="project2">
   <div class="section-heading">
     <span class="section-tag">04 / Main Project</span>
@@ -833,6 +1040,7 @@ footer strong {
 
     <div class="featured-content">
       <h3>Key Application Features</h3>
+
       <div class="feature-grid">
         <div class="feature-item">🔐 <strong>User & Vendor Account</strong><br>Registration and login.</div>
         <div class="feature-item">🍱 <strong>Food Listings</strong><br>Browse available food.</div>
@@ -845,6 +1053,7 @@ footer strong {
       </div>
 
       <h3>Application Screenshots</h3>
+
       <div class="screenshot-grid">
         <div class="screenshot-placeholder">Add Screenshot 1</div>
         <div class="screenshot-placeholder">Add Screenshot 2</div>
@@ -852,8 +1061,24 @@ footer strong {
       </div>
 
       <h3>Project Resources</h3>
-      <a class="btn btn-primary" href="YOUTUBE_PROJECT2_LINK" target="_blank">▶ Watch Project 2 Video</a>
-      <a class="btn btn-outline" style="color:var(--green);border-color:var(--green)" href="https://github.com/yelfa/A216320_YELFAZIRA_RIMANIZA_PROJECT2" target="_blank">GitHub Repository</a>
+
+      <div class="video-preview-wrap">
+        <div class="video-preview video-preview-pending"
+             aria-label="Project 2 video preview will be available after upload">
+          <span>
+            <strong style="font-size:25px;">▶</strong><br>
+            Project 2 Video Preview<br>
+            <small>Video link will be added here</small>
+          </span>
+        </div>
+        <span class="video-watch-text">CampusFoodShare — Video Coming Soon</span>
+      </div>
+
+      <a class="btn btn-outline"
+         style="color:var(--green);border-color:var(--green)"
+         href="https://github.com/yelfa/A216320_YELFAZIRA_RIMANIZA_PROJECT2"
+         target="_blank"
+         rel="noopener">GitHub Repository</a>
 
       <div class="reflection">
         <strong>Lessons Learned</strong><br>
@@ -868,6 +1093,7 @@ footer strong {
   </div>
 </section>
 
+<!-- REFLECTION -->
 <section class="container" id="reflection">
   <div class="section-heading">
     <span class="section-tag">05 / Personal Growth</span>
@@ -882,6 +1108,7 @@ footer strong {
       laboratory assignment introduced new concepts and helped me strengthen
       my understanding of Android development.
     </p>
+
     <p>
       One of the main challenges was integrating different components and
       ensuring that the application worked as expected. Through testing,
@@ -889,6 +1116,7 @@ footer strong {
       problem-solving skills and became more confident in building mobile
       applications.
     </p>
+
     <p>
       CampusFoodShare also helped me understand how technology can be used
       to address community challenges. By supporting food sharing, the
@@ -897,6 +1125,7 @@ footer strong {
   </div>
 </section>
 
+<!-- SKILLS -->
 <section class="container" id="skills">
   <div class="section-heading">
     <span class="section-tag">06 / Technical Background</span>
@@ -917,6 +1146,7 @@ footer strong {
   </div>
 </section>
 
+<!-- RESOURCES -->
 <section class="container" id="resources">
   <div class="section-heading">
     <span class="section-tag">07 / Learning Materials</span>
@@ -926,12 +1156,12 @@ footer strong {
 
   <div class="panel">
     <div class="resource-list">
-      <a href="https://developer.android.com/" target="_blank">↗ Android Developers</a>
-      <a href="https://kotlinlang.org/docs/home.html" target="_blank">↗ Kotlin Documentation</a>
-      <a href="https://firebase.google.com/docs" target="_blank">↗ Firebase Documentation</a>
-      <a href="https://square.github.io/retrofit/" target="_blank">↗ Retrofit Documentation</a>
-      <a href="https://www.openstreetmap.org/" target="_blank">↗ OpenStreetMap</a>
-      <a href="https://developer.android.com/training/data-storage/room" target="_blank">↗ Android Room Guide</a>
+      <a href="https://developer.android.com/" target="_blank" rel="noopener">↗ Android Developers</a>
+      <a href="https://kotlinlang.org/docs/home.html" target="_blank" rel="noopener">↗ Kotlin Documentation</a>
+      <a href="https://firebase.google.com/docs" target="_blank" rel="noopener">↗ Firebase Documentation</a>
+      <a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">↗ Retrofit Documentation</a>
+      <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">↗ OpenStreetMap</a>
+      <a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">↗ Android Room Guide</a>
     </div>
 
     <div class="reflection" style="margin-top:25px">
