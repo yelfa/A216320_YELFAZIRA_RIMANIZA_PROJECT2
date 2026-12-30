@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"> 
 <head>
@@ -450,6 +451,35 @@ a {
   border-radius: 7px;
 }
 
+/* LAB 4 - TWO SCREENSHOTS SIDE BY SIDE */
+.screenshot-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.screenshot-row .screenshot-placeholder {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  margin: 0;
+}
+
+/* LAB 5 - HORIZONTAL SCREENSHOT */
+.screenshot-placeholder.horizontal {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 17px auto;
+}
+
+.screenshot-placeholder.horizontal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* REFLECTION */
 .reflection {
   border-top: 1px solid var(--border);
@@ -677,6 +707,10 @@ footer strong {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .screenshot-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .section-heading h2 {
     font-size: 29px;
   }
@@ -737,6 +771,7 @@ footer strong {
 
 <main>
 
+<!-- PROFILE -->
 <section class="container" id="profile">
   <div class="section-heading">
     <span class="section-tag">01 / Introduction</span>
@@ -786,6 +821,7 @@ footer strong {
   </div>
 </section>
 
+<!-- LABORATORY ASSIGNMENTS -->
 <section class="container" id="labs">
   <div class="section-heading">
     <span class="section-tag">02 / Practical Learning</span>
@@ -801,11 +837,12 @@ footer strong {
         <span class="lab-number">LAB 01</span>
         <span class="card-icon">📱</span>
       </div>
+
       <h3>User Interface</h3>
       <p>Learning the fundamentals of designing and building Android application interfaces.</p>
 
       <div class="screenshot-placeholder">
-        Add Lab 1 screenshots here
+        <img src="images/lab1.png" alt="Lab 1 Screenshot">
       </div>
 
       <div class="video-preview-wrap">
@@ -834,11 +871,12 @@ footer strong {
         <span class="lab-number">LAB 02</span>
         <span class="card-icon">👆</span>
       </div>
+
       <h3>User Interaction</h3>
       <p>Exploring user input, events and interactive components in mobile applications.</p>
 
       <div class="screenshot-placeholder">
-        Add Lab 2 screenshots here
+        <img src="images/lab2.png" alt="Lab 2 Screenshot">
       </div>
 
       <div class="video-preview-wrap">
@@ -867,11 +905,12 @@ footer strong {
         <span class="lab-number">LAB 03</span>
         <span class="card-icon">🎨</span>
       </div>
+
       <h3>Material Design</h3>
       <p>Applying design components and creating a consistent user experience.</p>
 
       <div class="screenshot-placeholder">
-        Add Lab 3 screenshots here
+        <img src="images/lab3.png" alt="Lab 3 Screenshot">
       </div>
 
       <div class="video-preview-wrap">
@@ -900,11 +939,23 @@ footer strong {
         <span class="lab-number">LAB 04</span>
         <span class="card-icon">🧭</span>
       </div>
+
       <h3>Navigation</h3>
       <p>Understanding screen navigation and organising different sections of an application.</p>
 
-      <div class="screenshot-placeholder">
-        Add Lab 4 screenshots here
+      <!-- TWO LAB 4 SCREENSHOTS -->
+      <div class="screenshot-row">
+
+        <div class="screenshot-placeholder">
+          <img src="images/lab4(1).png"
+               alt="Lab 4 Screenshot 1">
+        </div>
+
+        <div class="screenshot-placeholder">
+          <img src="images/lab4(2).png"
+               alt="Lab 4 Screenshot 2">
+        </div>
+
       </div>
 
       <div class="video-preview-wrap">
@@ -933,11 +984,14 @@ footer strong {
         <span class="lab-number">LAB 05</span>
         <span class="card-icon">🗄️</span>
       </div>
+
       <h3>Room Database</h3>
       <p>Exploring local database operations and managing application data using Room.</p>
 
-      <div class="screenshot-placeholder">
-        Add Lab 5 screenshots here
+      <!-- HORIZONTAL LAB 5 SCREENSHOT -->
+      <div class="screenshot-placeholder horizontal">
+        <img src="images/lab5.png"
+             alt="Lab 5 Screenshot">
       </div>
 
       <div class="video-preview-wrap">
@@ -977,7 +1031,8 @@ footer strong {
     <p>[Add your Project 1 application name and problem statement here.]</p>
 
     <div class="screenshot-placeholder">
-      Add Project 1 screenshots here
+      <img src="images/project1.png"
+           alt="Project 1 Screenshot">
     </div>
 
     <div class="video-preview-wrap">
@@ -1016,6 +1071,7 @@ footer strong {
   </div>
 
   <div class="featured-project">
+
     <div class="featured-top">
       <span class="project-label">SDG 02 · ZERO HUNGER</span>
       <h3>CampusFoodShare</h3>
@@ -1029,6 +1085,7 @@ footer strong {
     </div>
 
     <div class="featured-content">
+
       <h3>Key Application Features</h3>
 
       <div class="feature-grid">
@@ -1044,10 +1101,24 @@ footer strong {
 
       <h3>Application Screenshots</h3>
 
+      <!-- THREE PROJECT 2 SCREENSHOTS -->
       <div class="screenshot-grid">
-        <div class="screenshot-placeholder">Add Screenshot 1</div>
-        <div class="screenshot-placeholder">Add Screenshot 2</div>
-        <div class="screenshot-placeholder">Add Screenshot 3</div>
+
+        <div class="screenshot-placeholder">
+          <img src="images/project2(1).png"
+               alt="CampusFoodShare Screenshot 1">
+        </div>
+
+        <div class="screenshot-placeholder">
+          <img src="images/project2(2).png"
+               alt="CampusFoodShare Screenshot 2">
+        </div>
+
+        <div class="screenshot-placeholder">
+          <img src="images/project2(3).png"
+               alt="CampusFoodShare Screenshot 3">
+        </div>
+
       </div>
 
       <h3>Project Resources</h3>
@@ -1082,6 +1153,7 @@ footer strong {
         understanding of how mobile applications can support community
         needs and contribute to SDG 2.
       </div>
+
     </div>
   </div>
 </section>
