@@ -423,16 +423,6 @@ a {
   font-weight: 700;
 }
 
-.video-preview-pending {
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  padding: 15px;
-  background: linear-gradient(135deg, #edf3e9, #dfeadd);
-}
-
 /* VERTICAL SCREENSHOT FRAMES */
 .screenshot-placeholder {
   background: #f1f4ed;
@@ -1062,16 +1052,19 @@ footer strong {
 
       <h3>Project Resources</h3>
 
+      <!-- PROJECT 2 YOUTUBE VIDEO -->
       <div class="video-preview-wrap">
-        <div class="video-preview video-preview-pending"
-             aria-label="Project 2 video preview will be available after upload">
-          <span>
-            <strong style="font-size:25px;">▶</strong><br>
-            Project 2 Video Preview<br>
-            <small>Video link will be added here</small>
-          </span>
-        </div>
-        <span class="video-watch-text">CampusFoodShare — Video Coming Soon</span>
+        <a class="video-preview"
+           href="https://youtu.be/QEneSDP_Yz8?si=qfDJkAKqNoCJ_uWB"
+           target="_blank"
+           rel="noopener"
+           aria-label="Watch Project 2 CampusFoodShare video on YouTube">
+          <img src="https://img.youtube.com/vi/QEneSDP_Yz8/hqdefault.jpg"
+               alt="Project 2 CampusFoodShare video thumbnail"
+               loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="video-watch-text">Watch Project 2 on YouTube ↗</span>
       </div>
 
       <a class="btn btn-outline"
